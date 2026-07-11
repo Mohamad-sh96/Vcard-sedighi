@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxury Business Card</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ---------- RESET & BASE ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Inter', sans-serif;
+            padding: 20px;
+            background: radial-gradient(circle at 10% 20%, #1e293b, #0f172a 70%, #020617);
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Animated background orbs */
+        body::before,
+        body::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            z-index: 0;
+            animation: floatBg 12s infinite alternate ease-in-out;
+        }
+        body::before {
+            width: 400px;
+            height: 400px;
+            background: #d4af37;
+            top: -100px;
+            left: -100px;
+        }
+        body::after {
+            width: 500px;
+            height: 500px;
+            background: #8b5cf6;
+            bottom: -150px;
+            right: -150px;
+            animation-delay: -6s;
+        }
+
+        @keyframes floatBg {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(60px, 60px) scale(1.3); }
+        }
+
+        /* ---------- MAIN CARD ---------- */
+        .card {
+            max-width: 480px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            border-radius: 52px;
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            box-shadow: 0 40px 90px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            overflow: hidden;
+            transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.5s ease;
+            position: relative;
+            z-index: 1;
+            animation: cardFloat 6s infinite alternate ease-in-out;
+        }
+
+        @keyframes cardFloat {
+            0% { transform: translateY(0px); }
+            100% { transform: translateY(-12px); }
+        }
+
+        .card:hover {
+            transform: scale(1.02) translateY(-16px);
+            box-shadow: 0 60px 120px rgba(212, 175, 55, 0.12);
+        }
+
+        /* ---------- TOP SECTION: PHOTO ---------- */
+        .card-top {
+            width: 100%;
+            padding: 45px 30px 25px 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: linear-gradient(180deg, rgba(212, 175, 55, 0.03), transparent);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.08);
+            position: relative;
+        }
+
+        .photo-wrapper {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            padding: 5px;
+            background: linear-gradient(135deg, #d4af37, #f6e27a, #b8860b);
+            box-shadow: 0 0 60px rgba(212, 175, 55, 0.2);
+            transition: all 0.4s ease;
+        }
+
+        .photo-wrapper:hover {
+            transform: rotate(6deg) scale(1.05);
+            box-shadow: 0 0 90px rgba(212, 175, 55, 0.4);
+        }
+
+        .photo-placeholder {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            overflow: hidden;
+            background: #1e293b;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 2px solid #0f172a;
+            position: relative;
+        }
+
+        .photo-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .photo-icon {
+            font-size: 60px;
+            color: #d4af37;
+            opacity: 0.3;
+        }
+        .photo-text {
+            color: #64748b;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-top: 4px;
+        }
+
+        /* Fallback (when image fails) */
+        #fallback {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            background: #1e293b;
+        }
+
+        /* Ornament (golden lines) below photo */
+        .card-top .ornament {
+            margin-top: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            opacity: 0.5;
+        }
+        .card-top .ornament span {
+            display: block;
+            width: 40px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #d4af37);
+        }
+        .card-top .ornament i {
+            color: #d4af37;
+            font-size: 7px;
+        }
+
+        /* ---------- BOTTOM SECTION: INFO ---------- */
+        .card-bottom {
+            padding: 30px 35px 35px 35px;
+            background: transparent;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* ---------- NAME ---------- */
+        .name {
+            font-family: 'Vazirmatn', sans-serif;
+            font-size: clamp(32px, 9vw, 46px);
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 4px;
+            text-align: center;
+            background: linear-gradient(135deg, #f6e27a, #d4af37, #b8860b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 40px rgba(212, 175, 55, 0.1);
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+        }
+
+        /* ---------- JOB TITLE ---------- */
+        .job-title {
+            font-size: clamp(13px, 2.8vw, 17px);
+            font-weight: 500;
+            color: #e2e8f0;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            text-align: center;
+            width: 100%;
+        }
+
+        /* ---------- CONTACT LIST ---------- */
+        .contact-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: 100%;
+            align-items: flex-start;
+            padding: 0 8px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 10px 12px;
+            border-radius: 14px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+            width: 100%;
+            flex-wrap: wrap;
+        }
+
+        .contact-item:hover {
+            background: rgba(212, 175, 55, 0.05);
+            border-bottom-color: rgba(212, 175, 55, 0.15);
+        }
+
+        .contact-item i {
+            color: #d4af37;
+            font-size: 18px;
+            width: 28px;
+            min-width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .contact-item-content {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            flex: 1;
+            gap: 2px;
+        }
+
+        .contact-item .label {
+            font-size: clamp(10px, 2vw, 12px);
+            font-weight: 500;
+            color: #94a3b8;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+        }
+
+        .contact-item .value {
+            font-weight: 400;
+            color: #e2e8f0;
+            font-size: clamp(12px, 2.5vw, 14px);
+            direction: ltr;
+            text-align: left;
+            letter-spacing: 0.3px;
+            word-break: break-word;
+        }
+
+        .contact-item .value a {
+            color: #60a5fa;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-item .value a:hover {
+            color: #93c5fd;
+        }
+
+        /* Address with smaller font and line wrapping */
+        .contact-item .value.address {
+            font-size: clamp(11px, 2vw, 13px);
+            line-height: 1.5;
+            word-break: break-word;
+        }
+
+        /* Glowing footer line */
+        .card-footer-glow {
+            margin: 20px auto 0 auto;
+            width: 60%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.3), transparent);
+            border-radius: 100%;
+            filter: blur(1px);
+        }
+
+        /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 520px) {
+            .card {
+                max-width: 100%;
+                border-radius: 36px;
+            }
+            .photo-wrapper {
+                width: 120px;
+                height: 120px;
+            }
+            .card-top {
+                padding: 30px 20px 18px 20px;
+            }
+            .card-bottom {
+                padding: 22px 20px 28px 20px;
+            }
+            .contact-list {
+                padding: 0 4px;
+            }
+            .contact-item {
+                padding: 8px 10px;
+                gap: 12px;
+            }
+            .contact-item i {
+                font-size: 16px;
+                width: 24px;
+                height: 24px;
+            }
+            .contact-item .label {
+                font-size: 9px;
+            }
+            .contact-item .value {
+                font-size: 11px;
+            }
+            .contact-item .value.address {
+                font-size: 10px;
+            }
+            .name {
+                font-size: clamp(28px, 8vw, 38px);
+            }
+            .job-title {
+                font-size: 11px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .photo-wrapper {
+                width: 90px;
+                height: 90px;
+            }
+            .contact-item .value {
+                font-size: 10px;
+            }
+            .contact-item .value.address {
+                font-size: 9px;
+            }
+            .contact-item .label {
+                font-size: 8px;
+            }
+            .contact-item i {
+                width: 22px;
+                height: 22px;
+                font-size: 14px;
+            }
+            .contact-item {
+                padding: 6px 8px;
+                gap: 10px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .card {
+                max-width: 500px;
+                border-radius: 60px;
+            }
+            .photo-wrapper {
+                width: 180px;
+                height: 180px;
+            }
+            .card-bottom {
+                padding: 35px 45px 40px 45px;
+            }
+            .contact-item {
+                max-width: 100%;
+                padding: 12px 20px;
+            }
+            .contact-item .value {
+                font-size: 16px;
+            }
+        }
+
+        /* ---------- Very small mobile phones ---------- */
+        @media (max-width: 280px) {
+            .card {
+                border-radius: 24px;
+            }
+            .photo-wrapper {
+                width: 70px;
+                height: 70px;
+            }
+            .name {
+                font-size: 22px;
+            }
+            .contact-item {
+                gap: 8px;
+                padding: 4px 6px;
+            }
+            .contact-item .value {
+                font-size: 8px;
+            }
+            .contact-item .label {
+                font-size: 6px;
+            }
+            .contact-item i {
+                width: 18px;
+                height: 18px;
+                font-size: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+
+        <!-- TOP: Photo -->
+        <div class="card-top">
+            <div class="photo-wrapper">
+                <div class="photo-placeholder">
+                    <img src="Profile.jpg" alt="Profile" id="profileImg" onerror="document.getElementById('profileImg').style.display='none'; document.getElementById('fallback').style.display='flex';">
+                    
+                    <div id="fallback" style="display: none;">
+                        <i class="fas fa-user-circle photo-icon"></i>
+                        <span class="photo-text">Your Photo</span>
+                    </div>
+                </div>
+            </div>
+            <div class="ornament">
+                <span></span>
+                <i class="fas fa-circle"></i>
+                <span style="background: linear-gradient(270deg, transparent, #d4af37);"></span>
+            </div>
+        </div>
+
+        <!-- BOTTOM: Info -->
+        <div class="card-bottom">
+
+            <!-- Name -->
+            <h1 class="name">Mohsen Sedighisafaei</h1>
+            
+            <!-- Job Title -->
+            <div class="job-title">
+                Chief Executive Officer
+            </div>
+
+            <!-- Contact List -->
+            <div class="contact-list">
+                <!-- Office Phone -->
+                <div class="contact-item">
+                    <i class="fas fa-phone-alt"></i>
+                    <div class="contact-item-content">
+                        <span class="label">Office</span>
+                        <span class="value">083 7180 0000</span>
+                    </div>
+                </div>
+                <!-- Mobile -->
+                <div class="contact-item">
+                    <i class="fas fa-mobile-alt"></i>
+                    <div class="contact-item-content">
+                        <span class="label">Mobile</span>
+                        <span class="value"><a href="tel:+989121090252">+98 912 109 0252</a></span>
+                    </div>
+                </div>
+                <!-- Email -->
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <div class="contact-item-content">
+                        <span class="label">Email</span>
+                        <span class="value"><a href="mailto:Info@sedighisafaeiautos.ir">Info@sedighisafaeiautos.ir</a></span>
+                    </div>
+                </div>
+                <!-- Website -->
+                <div class="contact-item">
+                    <i class="fas fa-globe"></i>
+                    <div class="contact-item-content">
+                        <span class="label">Website</span>
+                        <span class="value"><a href="https://sedighisafaeiautos.ir" target="_blank">sedighisafaeiautos.ir</a></span>
+                    </div>
+                </div>
+                <!-- LinkedIn -->
+                <div class="contact-item">
+                    <i class="fab fa-linkedin-in"></i>
+                    <div class="contact-item-content">
+                        <span class="label">LinkedIn</span>
+                        <span class="value"><a href="https://linkedin.com/in/mohsen" target="_blank">linkedin.com/in/mohsen</a></span>
+                    </div>
+                </div>
+                <!-- Office Address -->
+                <div class="contact-item">
+                    <i class="fas fa-location-dot"></i>
+                    <div class="contact-item-content">
+                        <span class="label">Address</span>
+                        <span class="value address">Opposite Ziba park, Shahid beheshti BLVD, Kermanshah, Iran</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer glow -->
+            <div class="card-footer-glow"></div>
+        </div>
+
+    </div>
+
+    <script>
+        const img = document.getElementById('profileImg');
+        const fallback = document.getElementById('fallback');
+        img.onload = function() {
+            img.style.display = 'block';
+            fallback.style.display = 'none';
+        };
+    </script>
+
+</body>
+</html>
